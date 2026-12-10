@@ -59,9 +59,13 @@ const Resume = () => {
   const isSumaiya = window.location.pathname.toLowerCase().includes('sumaiya');
 
   const handleResumeClick = (url) => {
-    if (!url) return;
+    const activeUrl = url || resumeFile?.url || identity.resumeUrl;
+    if (!activeUrl) {
+      alert('Resume has not been uploaded yet from the Admin Panel.');
+      return;
+    }
     const fileName = isSumaiya ? 'Sumaiya_Tazeen_Resume.pdf' : `${identity.siteName || 'Portfolio'}_Resume.pdf`;
-    const downloadUrl = `${url}?t=${Date.now()}`;
+    const downloadUrl = `${activeUrl}?t=${Date.now()}`;
     triggerResumeDownload(downloadUrl, fileName);
   };
 

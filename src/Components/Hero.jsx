@@ -285,7 +285,7 @@ const Hero = () => {
             </p>
 
             {/* Glassmorphic GitHub Metrics Bar */}
-            {!loading && profile && identity.githubUser && (
+            {/* {!loading && profile && identity.githubUser && (
               <div className="inline-flex flex-wrap justify-center md:justify-start gap-3 sm:gap-5 px-5 py-3 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.4)] text-xs sm:text-sm">
                 <p className="text-gray-300">
                   <span className="text-cyan-400 font-extrabold text-base">
@@ -308,10 +308,10 @@ const Hero = () => {
                   Repositories
                 </p>
               </div>
-            )}
+            )} */}
 
             {/* Dynamic Identity Stat Pills */}
-            {Array.isArray(identity?.stats) && identity.stats.length > 0 && (
+            {/* {Array.isArray(identity?.stats) && identity.stats.length > 0 && (
               <div className="flex flex-wrap justify-center md:justify-start gap-2.5">
                 {identity.stats.map((stat, idx) => (
                   <div
@@ -322,7 +322,7 @@ const Hero = () => {
                   </div>
                 ))}
               </div>
-            )}
+            )} */}
 
             {/* 3D Depth CTA Buttons */}
             <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-2">
