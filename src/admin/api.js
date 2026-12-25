@@ -69,7 +69,7 @@ async function request(path, { method = 'GET', body, params, auth = true } = {})
 
 /**
  * Build a standard client for an ordered content collection
- * (plans, testimonials, faqs, blog, experience, achievements, timeline).
+ * (plans, testimonials, faqs, experience, achievements, timeline, videos).
  */
 function makeResource(path) {
   return {
@@ -134,7 +134,7 @@ const api = {
     listAdmin: () => request('/testimonials/admin').then((r) => r.data),
   },
   faqs: makeResource('/faqs'),
-  blog: makeResource('/blog'),
+  videos: makeResource('/videos'),
   experience: makeResource('/experience'),
   services: makeResource('/services'),
   achievements: makeResource('/achievements'),

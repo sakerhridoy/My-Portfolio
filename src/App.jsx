@@ -17,7 +17,7 @@ import FAQ from './Components/FAQ';
 import Resume from './Components/Resume';
 import Achievements from './Components/Achievements';
 import GitHubActivity from './Components/GitHubActivity';
-import Blog from './Components/Blog';
+import VideoPortfolio from './Components/VideoPortfolio';
 import DocumentMeta from './Components/DocumentMeta';
 import AiChatConfig from './Components/AiChatConfig';
 import AiAssistant from './Components/AiAssistant';
@@ -85,7 +85,7 @@ const HomePage = () => (
     <Project />
     <DigitalProducts />
     <GitHubActivity />
-    <Blog />
+    <VideoPortfolio />
     <Testimonials />
     <FAQ />
     <Plans />

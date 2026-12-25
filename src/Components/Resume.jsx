@@ -8,7 +8,7 @@ import { triggerResumeDownload } from '../utils/downloadHelper';
 const FALLBACK_EXPERIENCE = [
   {
     title: 'Frontend Developer',
-    period: '2024 - Present',
+    period: '2023 - 2024',
     description:
       'Building sleek and high-performance web pages with React, Tailwind, Next.js, Framer Motion.',
   },
@@ -22,14 +22,14 @@ const FALLBACK_EXPERIENCE = [
 
 const FALLBACK_EDUCATION = [
   {
-    title: 'BBA in Political Science',
+    title: 'BA in Political Science',
     period: '2016 - 2021',
     description:
       'Developed strong understanding of political systems, public policy, international relations, and governance.',
   },
   {
     title: 'Web Development Course',
-    period: '2025 - Running',
+    period: '2023 - 2026',
     description:
       'Gained hands-on skills in front-end and back-end development, building responsive websites, APIs, and full-stack web applications.',
   },

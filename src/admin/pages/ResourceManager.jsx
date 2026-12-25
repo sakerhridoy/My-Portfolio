@@ -75,6 +75,11 @@ const normalizeValue = (field, raw) => {
         : Number(raw);
     case 'stringList':
       return Array.isArray(raw) ? raw.map(item => String(item)) : [];
+    case 'image':
+      return {
+        url: typeof raw?.url === 'string' ? raw.url : '',
+        publicId: typeof raw?.publicId === 'string' ? raw.publicId : '',
+      };
     case 'iconSelect':
       return typeof raw === 'object' && raw !== null
         ? { url: raw.url, publicId: raw.publicId || '' }
