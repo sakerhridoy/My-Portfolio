@@ -5,7 +5,6 @@ import PremiumSmall3D from './PremiumSmall3D';
 import GlowBall from './GlowBall';
 import { motion } from 'framer-motion';
 import TechLogo3D from './TechLogo3D';
-import profilePic from '../assets/profile.png';
 import { useSite } from '../site/SiteContext';
 import SocialLinks from './SocialLinks';
 import { FaRocket, FaCode } from 'react-icons/fa6';
@@ -46,9 +45,6 @@ const TypingText = ({ text, speed = 45 }) => {
   );
 };
 
-const ADOBE_SVG =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm15.116 0h-8.884L24 22.624z'/></svg>";
-
 const Hero = () => {
   const { identity, userProfile, profileData, settings } = useSite();
   const activeProfile = profileData || userProfile;
@@ -70,12 +66,7 @@ const Hero = () => {
     profile?.avatar?.url ||
     activeProfile?.profileImage?.url ||
     activeProfile?.logoUrl ||
-    identity.profileImage ||
-    (identity.useBundledContent ? profilePic : '');
-
-  const isSumaiya =
-    window.location.pathname.toLowerCase().includes('sumaiya') ||
-    profileData?.slug?.toLowerCase() === 'sumaiya';
+    identity.profileImage;
 
   const savedBubbles =
     settings?.bubbleIcons?.filter(b => b?.url) ||
@@ -83,21 +74,7 @@ const Hero = () => {
     identity?.bubbleIcons?.filter(b => b?.url) ||
     [];
 
-  const bubbleIcons =
-    savedBubbles.length > 0
-      ? savedBubbles
-      : isSumaiya
-        ? [
-            { url: 'https://cdn.simpleicons.org/figma/white' },
-            { url: ADOBE_SVG },
-            { url: 'https://cdn.simpleicons.org/blender/white' },
-          ]
-        : [
-            { url: 'https://cdn.simpleicons.org/react/cyan' },
-            { url: 'https://cdn.simpleicons.org/nodedotjs/green' },
-            { url: 'https://cdn.simpleicons.org/html5/orange' },
-            { url: 'https://cdn.simpleicons.org/javascript/yellow' },
-          ];
+  const bubbleIcons = savedBubbles;
 
   const isDeveloper =
     !activeProfile?.profession?.toLowerCase().includes('designer') &&

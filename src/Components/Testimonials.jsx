@@ -1,10 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaQuoteLeft, FaQuoteRight, FaStar } from 'react-icons/fa';
-import { useSite } from '../site/SiteContext';
-import mahdiTahsan from '../assets/MahdiTahsan.jpg';
-import sumaiya from '../assets/sumaiya.jpg';
-import sifatUllah from '../assets/sifatUllah.jpg';
 import api from '../admin/api';
 import { useOwnedList } from '../site/useOwnedList';
 
@@ -12,23 +8,13 @@ const FALLBACK_TESTIMONIALS = [
   {
     name: 'Mahadi Tahsan',
     role: 'Sr faculty , Creative IT Institute',
-    image: mahdiTahsan,
     review:
       'Working with Saker was an incredible experience. His attention to detail, creativity, and problem-solving skills brought our product to life beautifully.',
     rating: 5,
   },
   {
-    name: 'Sumaiya Tazeen',
-    role: 'Ui/Ux Designer, Cleverlyy and Edupy Academy',
-    image: sumaiya,
-    review:
-      'The animations, UI design, and overall quality exceeded our expectations. Highly recommended for front-end development.',
-    rating: 5,
-  },
-  {
     name: 'Md Sifat Ullah',
     role: "Founder & CEO, Touter's Home Tuition Media",
-    image: sifatUllah,
     review:
       'Super smooth communication and fast delivery. Saker transformed our ideas into a modern, elegant and high-performing user interface.',
     rating: 5,
@@ -36,7 +22,6 @@ const FALLBACK_TESTIMONIALS = [
 ];
 
 const Testimonials = () => {
-  const { slug, profileData } = useSite();
   const [showModal, setShowModal] = useState(false);
   const [rating, setRating] = useState(5);
   const [hover, setHover] = useState(0);
@@ -62,12 +47,7 @@ const Testimonials = () => {
       return;
     }
 
-    const isSumaiya =
-      window.location.pathname.toLowerCase().includes('sumaiya') ||
-      String(slug || profileData?.slug || '').toLowerCase() === 'sumaiya';
-    const targetTenant = isSumaiya
-      ? 'sumaiya'
-      : slug || profileData?.slug || 'root';
+    const targetTenant = 'saker';
 
     setSubmitting(true);
     try {
@@ -161,10 +141,7 @@ const Testimonials = () => {
         {approvedItems.length > 0 && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
             {approvedItems.map((item, index) => {
-              const image =
-                item.avatar?.url ||
-                FALLBACK_TESTIMONIALS[index % FALLBACK_TESTIMONIALS.length]
-                  .image;
+              const image = item.avatar?.url || '';
               const starCount = Math.min(
                 5,
                 Math.max(1, Number(item.rating) || 5),
@@ -184,11 +161,17 @@ const Testimonials = () => {
                   <FaQuoteRight className="absolute bottom-6 right-6 text-cyan-400 text-lg opacity-40 sm:opacity-60" />
 
                   <div className="flex justify-center mb-5">
-                    <img
-                      src={image}
-                      alt={item.name}
-                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/20 object-cover shadow-md"
-                    />
+                    {image ? (
+                      <img
+                        src={image}
+                        alt={item.name}
+                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/20 object-cover shadow-md"
+                      />
+                    ) : (
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-xl font-bold text-cyan-300">
+                        {item.name?.trim()?.slice(0, 1) || '?'}
+                      </div>
+                    )}
                   </div>
 
                   <p className="text-gray-300 text-center text-sm sm:text-base leading-relaxed mb-6 flex-1">

@@ -1,21 +1,19 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import api, { getTenantSlugFromPath } from '../admin/api';
+import api from '../admin/api';
 import { buildIdentity } from './identity';
 
 const SiteContext = createContext(null);
 
 export function SiteProvider({ children }) {
   const { pathname } = useLocation();
-  const slug = getTenantSlugFromPath(pathname);
   const [settings, setSettings] = useState(null);
-  const [ownerName, setOwnerName] = useState('');
+  const [ownerName, setOwnerName] = useState('Saker Ahmed Hridoy');
   const [userProfile, setUserProfile] = useState(null);
 
   useEffect(() => {
     let active = true;
     setSettings(null);
-    setOwnerName('');
     setUserProfile(null);
 
     api.settings
@@ -27,9 +25,8 @@ export function SiteProvider({ children }) {
         if (active) setSettings(null);
       });
 
-    const targetUser = slug || 'saker';
     api.users
-      .getProfile(targetUser)
+      .getProfile('saker')
       .then(data => {
         if (!active) return;
         const profile = data?.user || data?.profile || data;
@@ -37,24 +34,20 @@ export function SiteProvider({ children }) {
         if (profile?.name) setOwnerName(profile.name);
       })
       .catch(() => {
-        if (slug) {
-          api.auth
-            .getPortfolio(slug)
-            .then(data => {
-              if (active) setOwnerName(data?.name || '');
-            })
-            .catch(() => {
-              if (active) setOwnerName('');
-            });
-        }
+        api.auth
+          .getPortfolio('saker')
+          .then(data => {
+            if (active && data?.name) setOwnerName(data.name);
+          })
+          .catch(() => {});
       });
 
     return () => {
       active = false;
     };
-  }, [slug]);
+  }, []);
 
-  const [themeMode, setThemeMode] = useState(() => localStorage.getItem(`portfolio-theme-mode-${slug || 'default'}`) || 'dark');
+  const [themeMode, setThemeMode] = useState(() => localStorage.getItem('portfolio-theme-mode-saker') || 'dark');
 
   useEffect(() => {
     if (settings?.themeMode) setThemeMode(settings.themeMode);
@@ -63,8 +56,8 @@ export function SiteProvider({ children }) {
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-mode', themeMode);
-    localStorage.setItem(`portfolio-theme-mode-${slug || 'default'}`, themeMode);
-  }, [themeMode, slug]);
+    localStorage.setItem('portfolio-theme-mode-saker', themeMode);
+  }, [themeMode]);
 
   const toggleThemeMode = () => setThemeMode(prev => (prev === 'dark' ? 'light' : 'dark'));
 
@@ -131,6 +124,7 @@ export function SiteProvider({ children }) {
     const name =
       settings?.tabTitle ||
       settings?.siteTitle ||
+      userProfile?.siteTitle ||
       userProfile?.name ||
       ownerName ||
       'Creative Portfolio';
@@ -144,9 +138,10 @@ export function SiteProvider({ children }) {
     document.title =
       settings?.tabTitle ||
       settings?.siteTitle ||
+      userProfile?.siteTitle ||
       (role ? `${name} | ${role}` : name);
 
-    const faviconUrl = settings?.favicon?.url;
+    const faviconUrl = settings?.favicon?.url || userProfile?.siteFavicon;
     if (faviconUrl) {
       let link = document.querySelector("link[rel~='icon']");
       if (!link) {
@@ -163,14 +158,18 @@ export function SiteProvider({ children }) {
     settings?.profession,
     settings?.heroSubtitle,
     settings?.favicon?.url,
+    userProfile?.siteTitle,
     userProfile?.name,
     userProfile?.profession,
+    userProfile?.siteFavicon,
     ownerName,
   ]);
 
+
+  const slug = 'saker';
   const identity = useMemo(
-    () => buildIdentity({ slug, settings, ownerName, userProfile }),
-    [slug, settings, ownerName, userProfile],
+    () => buildIdentity({ slug, settings, userProfile }),
+    [slug, settings, userProfile],
   );
 
   const value = useMemo(

@@ -2,14 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiMenu, HiX, HiSun, HiMoon } from 'react-icons/hi';
 import { FiDownload } from 'react-icons/fi';
-import logo from '../assets/logo.png';
 import { useSite } from '../site/SiteContext';
 import api from '../admin/api';
 import { triggerResumeDownload } from '../utils/downloadHelper';
 
 const Navbar = () => {
   const { identity, slug, themeMode, toggleThemeMode } = useSite();
-  const activeSlug = slug || 'saker';
+  const activeSlug = slug || 'Saker';
   const [resumeUrl, setResumeUrl] = useState(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
@@ -69,8 +68,16 @@ const Navbar = () => {
       className={`fixed top-6 left-1/2 -translate-x-1/2 w-[90%] md:w-[80%] lg:w-[1000px] z-50 transition-all duration-500 rounded-2xl border border-[--border-glass] ${shrink ? 'py-3 bg-[--bg-surface]/80 backdrop-blur-2xl shadow-2xl' : 'py-5 bg-[--bg-surface]/50 backdrop-blur-md'}`}
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
-        <h4 className="text-[--accent-primary]">SakerHridoy</h4>
-        {/* <img src={identity.logoUrl || logo} alt="logo" onClick={() => scrollTo('home')} className="max-h-15 w-auto cursor-pointer" /> */}
+        {identity.logoUrl ? (
+          <img
+            src={identity.logoUrl}
+            alt="SakerHridoy"
+            onClick={() => scrollTo('home')}
+            className="max-h-15 w-auto cursor-pointer"
+          />
+        ) : (
+          <h4 className="text-[--accent-primary]">SakerHridoy</h4>
+        )}
         <ul className="hidden lg:flex items-center gap-6">
           {navItems.map(item => (
             <li key={item.id}>

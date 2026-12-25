@@ -2,7 +2,7 @@ import SocialLinks from './SocialLinks';
 import React, { useEffect, useState, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaWhatsapp, FaPaperPlane, FaShieldAlt } from 'react-icons/fa';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import api from '../admin/api';
 import { useSite } from '../site/SiteContext';
 
@@ -189,19 +189,12 @@ const WhatsAppQuickForm = memo(({ phone }) => {
 
 /* ===================== MAIN ===================== */
 const Contact = () => {
-  const { profileData, identity, settings, slug } = useSite();
-  const { pathname } = useLocation();
+  const { profileData, identity, settings } = useSite();
   const navigate = useNavigate();
   const [typed, setTyped] = useState('');
   const [loading, setLoading] = useState(false);
   const [popup, setPopup] = useState(null);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-
-  const isSumaiya = Boolean(
-    pathname.toLowerCase().includes('sumaiya') ||
-    String(slug || '').toLowerCase() === 'sumaiya' ||
-    String(profileData?.slug || '').toLowerCase() === 'sumaiya',
-  );
 
   const userPhone = profileData?.whatsapp || profileData?.phone || '';
   const contactSubtitleText =
@@ -234,15 +227,10 @@ const Contact = () => {
         email: form.email,
         message: form.message,
         source: 'contact',
-        tenant: slug || profileData?.slug || 'root',
       });
       showPopup('success', 'Message sent!');
       setForm({ name: '', email: '', message: '' });
-      navigate(
-        slug || identity.slug
-          ? `/${slug || identity.slug}/thankyou`
-          : '/thankyou',
-      );
+      navigate('/thankyou');
     } catch {
       showPopup('error', 'Something went wrong');
     }
@@ -290,17 +278,13 @@ const Contact = () => {
       />
 
       <div className="relative max-w-6xl mx-auto px-5 z-10">
-        <div
-          className={`grid gap-10 md:gap-12 items-center ${
-            isSumaiya ? 'md:grid-cols-1 max-w-2xl mx-auto' : 'md:grid-cols-2'
-          }`}
-        >
+        <div className="grid gap-10 md:gap-12 items-center md:grid-cols-2">
           <motion.div
-            initial={{ opacity: 0, x: isSumaiya ? 0 : -40 }}
+            initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className={`space-y-6 ${isSumaiya ? 'text-center mb-4' : 'text-center md:text-left'}`}
+            className="space-y-6 text-center md:text-left"
           >
             <div className="space-y-2.5">
               <span className="inline-flex items-center gap-2 uppercase tracking-widest text-cyan-300 text-[11px] font-bold px-3.5 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/25">
@@ -320,19 +304,19 @@ const Contact = () => {
               <span className="inline-block w-0.5 h-5 bg-cyan-400 ml-1 animate-pulse align-middle" />
             </p>
 
-            {!isSumaiya && <WhatsAppQuickForm phone={userPhone} />}
+            <WhatsAppQuickForm phone={userPhone} />
 
             <div className="pt-2">
               <SocialLinks
                 socials={identity?.socials}
                 socialLinks={identity?.socialLinks}
-                className={`flex items-center ${isSumaiya ? 'justify-center' : 'justify-center md:justify-start'} gap-6 text-2xl`}
+                className="flex items-center justify-center md:justify-start gap-6 text-2xl"
               />
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: isSumaiya ? 0 : 40 }}
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}

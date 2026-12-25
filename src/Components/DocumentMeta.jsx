@@ -19,9 +19,7 @@ function applyFavicon(url) {
 }
 
 /**
- * Keeps the browser tab title and favicon in sync with the user profile & settings.
- * Dynamically switches title (e.g. "Sumaiya Tazeen - Graphic & UI/UX Designer"),
- * favicon, and logo when navigating between profiles.
+ * Keeps the browser tab title and favicon in sync with the Saker profile & settings.
  */
 const DocumentMeta = () => {
   const { user } = useAuth();

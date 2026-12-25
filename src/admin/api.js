@@ -1,22 +1,10 @@
 const BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
 const TOKEN_KEY = 'sakerhridoy_admin_token';
-
-// Root segments that are app routes rather than portfolio slugs.
-const RESERVED_ROOT_SEGMENTS = new Set(['admin', 'thankyou']);
+const PORTFOLIO_SLUG = 'saker';
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
 export const setToken = (token) => localStorage.setItem(TOKEN_KEY, token);
 export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
-
-/**
- * Read the tenant slug from the current URL (`/saker`, `/sumaiya`).
- * Returns null for the legacy root paths where no slug applies.
- */
-export function getTenantSlugFromPath(pathname = window.location.pathname) {
-  const first = pathname.split('/').filter(Boolean)[0];
-  if (!first || RESERVED_ROOT_SEGMENTS.has(first)) return null;
-  return first.toLowerCase();
-}
 
 function buildQuery(params = {}) {
   const search = new URLSearchParams();
@@ -70,9 +58,10 @@ async function request(path, { method = 'GET', body, params, auth = true } = {})
 
   if (auth) Object.assign(headers, authHeaders());
 
-  const isDashboard = window.location.pathname.startsWith('/admin');
-  const tenant = isDashboard ? null : getTenantSlugFromPath();
-  const finalParams = tenant ? { owner: tenant, ...(params || {}) } : params;
+  const isDashboard = window.location.pathname.includes('/admin');
+  const finalParams = isDashboard
+    ? params
+    : { owner: PORTFOLIO_SLUG, ...(params || {}) };
 
   const res = await fetch(`${BASE_URL}${path}${buildQuery(finalParams)}`, init);
   return parseResponse(res);
@@ -125,7 +114,7 @@ const api = {
     stats: () => request('/leads/stats/summary').then((r) => r.data),
   },
   settings: {
-    get: () => request('/settings', { auth: false }).then((r) => r.data),
+    get: () => request('/settings', { auth: window.location.pathname.includes('/admin') }).then((r) => r.data),
     update: (payload) => request('/settings', { method: 'PUT', body: payload }).then((r) => r.data),
   },
   plans: makeResource('/plans'),

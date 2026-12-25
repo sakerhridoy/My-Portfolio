@@ -278,7 +278,7 @@ const DigitalProducts = () => {
               const pid = p._id || p.id;
               const effPrice = getEffectivePrice(p);
               const origPrice = Number(p?.price || 0);
-              const detailsPath = `/${activeSlug === 'sumaiya' ? 'sumaiya/' : ''}products/${pid}`;
+              const detailsPath = `/products/${pid}`;
 
               return (
                 <SwiperSlide key={pid} className="h-auto">

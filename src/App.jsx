@@ -129,17 +129,15 @@ function App() {
               <Routes>
                 <Route path="/admin/login" element={<Login />} />
                 <Route path="/admin" element={<ProtectedRoute />}>{buildAdminRoutes()}</Route>
-                <Route path="/:username/admin/login" element={<Login />} />
-                <Route path="/:username/admin" element={<ProtectedRoute />}>{buildAdminRoutes()}</Route>
+                <Route path="/saker/admin/login" element={<Login />} />
+                <Route path="/saker/admin" element={<ProtectedRoute />}>{buildAdminRoutes()}</Route>
                 <Route element={<PublicLayout />}>
                   <Route path="/" element={<HomePage />} />
-                  <Route path="/:username" element={<HomePage />} />
+                  <Route path="/saker" element={<HomePage />} />
                   <Route path="/thankyou" element={<ThankYou />} />
                   <Route path="/products/:id" element={<ProductDetails />} />
-                  <Route path="/:username/products/:id" element={<ProductDetails />} />
-                  
-                  <Route path="/:username/products/:id" element={<ProductDetails />} />
-                  <Route path="/:username/thankyou" element={<ThankYou />} />
+                  <Route path="/saker/products/:id" element={<ProductDetails />} />
+                  <Route path="/saker/thankyou" element={<ThankYou />} />
                 </Route>
               </Routes>
             </Suspense>

@@ -4,14 +4,14 @@ import { useSite } from '../site/SiteContext';
 import api from '../admin/api';
 
 const AiAssistant = () => {
-  const { identity, userProfile, settings, slug } = useSite();
+  const { identity, userProfile, settings } = useSite();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef(null);
 
-  const rawName = userProfile?.name || identity?.heroTitle || settings?.heroTitle || (window.location.pathname.includes('sumaiya') ? 'Sumaiya' : 'Saker');
+  const rawName = userProfile?.name || identity?.heroTitle || settings?.heroTitle || 'Saker';
   const firstName = rawName.trim().split(' ')[0];
   const title = `${firstName}'s AI`;
   const email = userProfile?.email || identity?.email || settings?.email || '';

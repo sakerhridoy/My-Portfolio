@@ -42,7 +42,7 @@ const emptyForm = {
   bubbleIcons: [],
   aboutCards: [],
   themePreset: 'cyan',
-  themeMode: '',
+  themeMode: 'dark',
 
 };
 
@@ -171,6 +171,7 @@ const SettingsForm = () => {
             ? data.bubbleIcons.map(item => getImage(item))
             : [],
           themePreset: data.themePreset || 'cyan',
+          themeMode: data.themeMode || 'dark',
         });
       })
       .catch(err => {
@@ -278,6 +279,7 @@ const SettingsForm = () => {
           }))
         : [],
       themePreset: form.themePreset || 'cyan',
+      themeMode: form.themeMode || 'dark',
     };
     await saveSection('all', payload, 'All settings');
   };

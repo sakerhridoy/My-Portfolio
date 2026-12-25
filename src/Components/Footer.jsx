@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaArrowUp } from 'react-icons/fa';
-import logo from '../assets/logo.png';
 import { useSite } from '../site/SiteContext';
 import SocialLinks from './SocialLinks';
 
@@ -11,10 +10,13 @@ const Footer = () => {
 
   return (
     <footer className="relative bg-[--bg-surface] text-[--text-body] py-12 overflow-hidden border-t border-[--border-glass] backdrop-blur-md">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--accent-glow),_transparent,_transparent)]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--accent-glow),transparent,transparent)]"></div>
       <div className="container mx-auto px-6 relative z-10 flex flex-col items-center gap-8">
-        {/* <img src={identity.logoUrl || logo} alt="logo" className="max-h-12 w-auto" /> */}
-        <h3 className="text-[--accent-primary]">SakerHridoy.dev</h3>
+        {identity.logoUrl ? (
+          <img src={identity.logoUrl} alt="SakerHridoy" className="max-h-12 w-12" />
+        ) : (
+          <h1 className="text-[--accent-primary]">SakerHridoy.dev</h1>
+        )}
         <SocialLinks
           socials={identity.socials}
           className="flex gap-6 text-xl"

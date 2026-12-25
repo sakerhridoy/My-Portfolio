@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaArrowRight, FaTimes } from 'react-icons/fa';
-import react from '../assets/react.webp'
-import uiux from '../assets/uiux.png'
-import tailwind from '../assets/tailwind.webp'
 import api from '../admin/api';
 import { useSite } from '../site/SiteContext';
 
@@ -13,7 +10,6 @@ const FALLBACK_BLOG = [
     title: 'How I Build Modern React Websites',
     category: 'React',
     date: 'Jan 2025',
-    img: react,
     content:
       'In this article, I break down the steps and architecture behind creating a clean, scalable, and animated React portfolio website. Includes Framer Motion, optimized components, reusable UI, and best practices.',
   },
@@ -22,7 +18,6 @@ const FALLBACK_BLOG = [
     title: 'Frontend Design Principles for Developers',
     category: 'UI/UX',
     date: 'Dec 2024',
-    img: uiux ,
     content:
       'Learn essential design rules as a developer: spacing, color theory, typography, contrast, layout structure, and how to avoid common UI mistakes.',
   },
@@ -31,7 +26,6 @@ const FALLBACK_BLOG = [
     title: 'Why Tailwind CSS Makes You a Faster Developer',
     category: 'Tailwind',
     date: 'Nov 2024',
-    img: tailwind,
     content:
       'Tailwind CSS allows developers to build professional, responsive, modern layouts without writing custom CSS. Here’s how I use it in my workflow.',
   },
@@ -47,7 +41,7 @@ const toCard = (post, index) => {
   const fallback = FALLBACK_BLOG[index % FALLBACK_BLOG.length];
   return {
     ...post,
-    img: post.coverImage?.url || fallback.img,
+    img: post.coverImage?.url || '',
     date: post.publishedAt ? formatDate(post.publishedAt) || fallback.date : post.date,
   };
 };
@@ -113,11 +107,15 @@ const Blog = () => {
               <FaTimes size={20} />
             </button>
 
-            <img
-              src={active.img}
-              className="rounded-lg mb-6 w-full h-48 sm:h-64 object-cover"
-              alt={active.title}
-            />
+            {active.img ? (
+              <img
+                src={active.img}
+                className="rounded-lg mb-6 w-full h-48 sm:h-64 object-cover"
+                alt={active.title}
+              />
+            ) : (
+              <div className="rounded-lg mb-6 w-full h-48 sm:h-64 bg-white/5" />
+            )}
 
             <h2 className="text-xl sm:text-2xl font-bold mb-3 text-white">{active.title}</h2>
             <p className="text-gray-400 text-sm mb-4">{active.date} • {active.category}</p>
@@ -173,11 +171,15 @@ const Blog = () => {
                 whileHover={{ scale: 1.03 }}
                 className="rounded-2xl overflow-hidden bg-[--bg-surface] backdrop-blur-xl border border-[--border-glass] shadow-xl hover:shadow-[--accent-glow] transition cursor-pointer flex flex-col"
               >
-                <img
-                  src={post.img}
-                  className="w-full h-44 sm:h-48 object-cover"
-                  alt=""
-                />
+                {post.img ? (
+                  <img
+                    src={post.img}
+                    className="w-full h-44 sm:h-48 object-cover"
+                    alt={post.title}
+                  />
+                ) : (
+                  <div className="w-full h-44 sm:h-48 bg-white/5" />
+                )}
 
                 <div className="p-6 flex flex-col flex-1">
                   <span className="text-xs sm:text-sm text-cyan-400 font-medium">{post.category}</span>

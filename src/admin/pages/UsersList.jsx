@@ -402,7 +402,7 @@ const UsersList = () => {
                 <input
                   value={form.logoUrl}
                   onChange={(event) => setForm({ ...form, logoUrl: event.target.value })}
-                  placeholder="https://.../logo.png"
+                  placeholder="Paste logo URL"
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400/50"
                 />
               </label>

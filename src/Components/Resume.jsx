@@ -56,7 +56,6 @@ const FALLBACK_STATS = [
 const Resume = () => {
   const { slug, identity } = useSite();
   const bundled = identity.useBundledContent;
-  const isSumaiya = window.location.pathname.toLowerCase().includes('sumaiya');
 
   const handleResumeClick = (url) => {
     const activeUrl = url || resumeFile?.url || identity.resumeUrl;
@@ -64,7 +63,7 @@ const Resume = () => {
       alert('Resume has not been uploaded yet from the Admin Panel.');
       return;
     }
-    const fileName = isSumaiya ? 'Sumaiya_Tazeen_Resume.pdf' : `${identity.siteName || 'Portfolio'}_Resume.pdf`;
+    const fileName = `${identity.siteName || 'Portfolio'}_Resume.pdf`;
     const downloadUrl = `${activeUrl}?t=${Date.now()}`;
     triggerResumeDownload(downloadUrl, fileName);
   };

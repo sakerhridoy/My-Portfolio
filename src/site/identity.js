@@ -29,74 +29,9 @@ const SAKER = {
   services: null,
 };
 
-const SUMAIYA = {
-  heroTitle: 'Sumaiya Tazeen',
-  heroSubtitle:
-    'Graphic & UI/UX Designer. I shape brands, interfaces, and visuals that feel clear and memorable.',
-  siteName: 'SumaiyaTazeen',
-  tabTitle: 'SumaiyaTazeen - graphic&ui/ux designer',
-  roleLabel: 'Graphic & UI/UX Designer',
-  aboutBody:
-    'designing interfaces and brand visuals with a focus on layout, type, color, and how people actually move through a screen.',
-  aboutExtra:
-    'I work across UI, UX, and graphic design — from first sketches to polished screens that feel intentional and easy to use.',
-  githubUser: '',
-  useBundledContent: false,
-  stats: [
-    { count: 'UI', title: 'Interface Design' },
-    { count: 'UX', title: 'User Experience' },
-    { count: 'Brand', title: 'Visual Identity' },
-  ],
-  socials: {},
-  services: [
-    {
-      title: 'UI Design',
-      desc: 'Screens, components, and layouts that stay clear on every device.',
-    },
-    {
-      title: 'UX Design',
-      desc: 'Flows and structure shaped around how people actually use a product.',
-    },
-    {
-      title: 'Graphic Design',
-      desc: 'Brand marks, social visuals, and campaign graphics with a consistent look.',
-    },
-    {
-      title: 'Design Systems',
-      desc: 'Type, color, and spacing rules so a product feels like one brand.',
-    },
-  ],
-};
-
-function presetFor(slug, ownerName) {
-  if (!slug || slug === 'saker') return SAKER;
-  if (slug === 'sumaiya') return SUMAIYA;
-  const name = ownerName || slug;
-  return {
-    heroTitle: name,
-    heroSubtitle: '',
-    siteName: name,
-    tabTitle: name,
-    roleLabel: '',
-    aboutBody: '',
-    aboutExtra: '',
-    githubUser: '',
-    useBundledContent: false,
-    stats: [],
-    socials: {},
-    services: [],
-  };
-}
-
-function isSakerDefault(value, key) {
-  return Boolean(value) && value === SAKER_DEFAULTS[key];
-}
-
-function pick(slug, settingsValue, presetValue, key) {
+function pick(settingsValue, presetValue) {
   const value = String(settingsValue || '').trim();
-  if (!value) return presetValue || '';
-  if (slug && slug !== 'saker' && isSakerDefault(value, key)) return presetValue || '';
-  return value;
+  return value || presetValue || '';
 }
 
 export function githubUserFrom(value) {
@@ -108,21 +43,21 @@ export function githubUserFrom(value) {
   return '';
 }
 
-export function buildIdentity({ slug, settings, ownerName, userProfile }) {
-  const preset = presetFor(slug, ownerName);
+export function buildIdentity({ slug, settings, userProfile }) {
+  const preset = SAKER;
   const socials = {};
   for (const key of ['facebook', 'github', 'linkedin', 'instagram', 'twitter']) {
     const fromSettings = String(settings?.socials?.[key] || '').trim();
     socials[key] = fromSettings || preset.socials[key] || '';
   }
 
-  const heroTitle = userProfile?.name || pick(slug, settings?.heroTitle, preset.heroTitle, 'heroTitle');
-  const siteName = userProfile?.siteTitle || settings?.siteTitle || pick(slug, settings?.siteName, preset.siteName, 'siteName');
+  const heroTitle = userProfile?.name || pick(settings?.heroTitle, preset.heroTitle);
+  const siteName = userProfile?.siteTitle || settings?.siteTitle || pick(settings?.siteName, preset.siteName);
   const roleLabel = userProfile?.profession || settings?.profession || preset.roleLabel;
-  const heroSubtitle = userProfile?.profession || settings?.profession || pick(slug, settings?.heroSubtitle, preset.heroSubtitle, 'heroSubtitle');
+  const heroSubtitle = userProfile?.profession || settings?.profession || pick(settings?.heroSubtitle, preset.heroSubtitle);
   const defaultTab = userProfile?.name
     ? (userProfile.profession ? `${userProfile.name} - ${userProfile.profession}` : userProfile.name)
-    : (slug === 'sumaiya' ? 'Sumaiya Tazeen - Graphic & UI/UX Designer' : preset.tabTitle);
+    : preset.tabTitle;
   const tabTitle = userProfile?.siteTitle || settings?.siteTitle || defaultTab;
   const favicon = userProfile?.siteFavicon || settings?.favicon?.url || '';
   const logoUrl = userProfile?.logoUrl || settings?.logo?.url || settings?.logoUrl || '';
